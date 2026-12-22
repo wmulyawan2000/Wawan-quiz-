@@ -1,0 +1,8 @@
+{
+  "name": "wawan-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kuis online langsung dengan PIN, tanpa login peserta",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

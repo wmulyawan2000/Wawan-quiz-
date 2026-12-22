@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Wawan Quiz</title>
+<meta name="claude:search" content="Aplikasi kuis online langsung: host membuat soal pilihan ganda atau mengimpornya dari Excel dan CSV, peserta bergabung dengan PIN, menjawab berpacu dengan waktu, lalu melihat peringkat dan podium. Tampilan kuning cerah dengan tokoh bulat berwarna. Live quiz game maker, trivia, classroom quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffc629;--ink:#1b1f3b;--paper:#fff;--a:#c8371f;--b:#00716a;--c:#3a3db0;--d:#a3286f;--soft:#fff1c4}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0;font-weight:800;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(25px,4vw,36px)}h3{font-size:20px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:12px;padding:9px 18px;font-weight:800;background:var(--ink);color:#fff;cursor:pointer}
+button.alt{background:var(--paper);color:var(--ink)}button.txt{background:none;color:inherit;padding-inline:10px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;background:#fff}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+label{font-weight:800;display:grid;gap:5px}
+#app{min-height:100%;display:flex;flex-direction:column}
+.wrap{width:min(1120px,100%);margin-inline:auto;padding:20px 16px 32px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px}.mid{text-align:center;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--ink);color:#fff}
+.top .big{font-size:23px}.top button{background:none;padding:6px 8px;min-height:44px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#fff;padding:8px 16px;font-size:15px}.demo button{min-height:44px}.demo [aria-pressed=false]{background:var(--soft);color:var(--ink)}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;flex:1}
+.join{display:grid;gap:14px;max-width:440px}#pin{font:800 30px "Baloo 2",sans-serif;letter-spacing:.12em;text-align:center}
+.hero svg{width:100%;display:block}
+@media(max-width:720px){.home{grid-template-columns:minmax(0,1fr);gap:12px}.hero{order:-1;max-width:340px;margin:auto}}
+.lib{background:#fff;flex:1}.item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0;border-top:2px solid var(--ink)}.item div:first-child{flex:1 1 220px}
+.card{background:#fff;border-radius:16px;padding:18px;display:grid;gap:14px;margin-top:16px}
+.opt{display:flex;gap:8px;align-items:center}.opt input[type=radio]{width:26px;min-height:26px;flex:none;accent-color:var(--b)}
+.key{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font:800 19px "Baloo 2",sans-serif}
+.k0{background:var(--a)}.k1{background:var(--b)}.k2{background:var(--c)}.k3{background:var(--d)}.k4{background:#4a4f63}.ask.long{font-size:clamp(18px,2.4vw,27px);line-height:1.3;text-align:left}
+.fmt{display:grid;gap:12px;background:var(--soft);border-radius:14px;padding:16px;margin:0 0 20px}.fmt table{border-collapse:collapse;background:#fff;font-size:15px}.fmt :is(td,th){border:1px solid #cbb;padding:6px 10px;text-align:left;white-space:nowrap}.scroll{overflow-x:auto}.warn{background:var(--soft);border-radius:14px;padding:14px 18px;margin-top:16px}.warn ul{margin:6px 0 0;padding-left:20px}
+.err{background:var(--a);color:#fff;padding:10px 14px;border-radius:12px;font-weight:700}
+.pin{font:800 clamp(56px,14vw,130px)/1 "Baloo 2",sans-serif;letter-spacing:.05em}
+#qr{background:#fff;border-radius:14px;padding:10px;width:170px}#qr svg{display:block;width:100%;height:auto}#qr:empty{display:none}
+.crowd{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.crowd button{background:none;color:var(--ink);padding:0;width:92px;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.crowd svg{width:64px;display:block;margin:0 auto 2px;animation:bob 1.6s ease-in-out infinite alternate}.crowd :nth-child(2n) svg{animation-delay:-.8s}@keyframes bob{to{transform:translateY(-6px)}}
+.time{height:16px;background:#fff;border-radius:9px;overflow:hidden}.time i{display:block;height:100%;background:var(--ink)}
+.ask{background:#fff;border-radius:18px;padding:clamp(18px,4vw,36px);text-align:center;font:800 clamp(23px,4.2vw,42px)/1.15 "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;gap:12px;align-items:center;min-height:78px;border-radius:16px;color:#fff;padding:12px 16px;text-align:left;font:800 clamp(18px,2.6vw,26px)/1.15 Nunito,sans-serif;overflow-wrap:anywhere;width:100%}
+.tile b{font:800 34px "Baloo 2",sans-serif}.tile span{flex:1}.tile.off{background:#fff9;color:var(--ink)}.tile.pick{outline:5px solid var(--ink)}.tile em{font-style:normal;white-space:nowrap}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px}
+.bars{display:grid;gap:10px;width:100%}.bar{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;font-size:20px}.bar svg{width:46px;display:block}.bar small{display:block;font-size:14px;color:#555}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;width:min(620px,100%);margin:auto}.pod>div{flex:1;text-align:center;font-weight:800;overflow-wrap:anywhere}.pod svg{width:min(96px,80%);display:block;margin:auto}.pod i{display:grid;place-items:start center;padding-top:8px;font:800 40px "Baloo 2",sans-serif;color:#fff;border-radius:12px 12px 0 0}
+.res{width:100%;border-collapse:collapse;background:#fff;border-radius:14px}.res td,.res th{padding:9px 10px;text-align:left;border-bottom:1px solid #ddd;overflow-wrap:anywhere}.res :is(td,th):nth-child(n+3){text-align:right}
+.big2{font:800 clamp(44px,11vw,80px)/1 "Baloo 2",sans-serif}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 4px 0 #0003}#toast[hidden]{display:none}#toast button{text-decoration:underline;padding:6px}
+</style>
+<div id="app"><p class="wrap">Memuat Wawan Quiz…</p></div><div id="toast" role="status" hidden></div>
+<script src="qrcode.js"></script>
+<script src="engine.js"></script>
+<script src="spreadsheet.js"></script>
+<script>{
+const $=s=>document.querySelector(s),app=$('#app'),L='ABCDE';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>Number(n).toLocaleString('id-ID');
+const mem={};const store={get(k){try{return JSON.parse(localStorage.getItem('wq-'+k))}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{v==null?localStorage.removeItem('wq-'+k):localStorage.setItem('wq-'+k,JSON.stringify(v))}catch{}}};
+const COL=['#c8371f','#00716a','#3a3db0','#a3286f','#e8590c','#1b1f3b'];
+// Tokoh peserta: bentuk dan warna tetap untuk nama yang sama
+const face=(name,i)=>{let h=7;for(const c of String(name))h=(h*31+c.codePointAt(0))>>>0;const c=COL[(i??h)%6],m=h%3,
+ body=['M12 88V48a38 38 0 0 1 76 0v40z','M50 10C82 10 92 34 90 60S76 90 50 90 12 86 10 60 18 10 50 10z','M20 24l12-14 10 10h16l10-10 12 14c14 22 10 64-30 66C10 88 6 46 20 24z'][m];
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="92" rx="36" ry="6" fill="#0002"/><path d="${body}" fill="${c}"/><circle cx="37" cy="46" r="10" fill="#fff"/><circle cx="63" cy="46" r="10" fill="#fff"/><circle cx="39" cy="47" r="5" fill="#1b1f3b"/><circle cx="65" cy="47" r="5" fill="#1b1f3b"/><path d="${h%2?'M36 65q14 14 28 0z':'M38 66q12 9 24 0'}" fill="${h%2?'#fff':'none'}" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const inner=(n,i,x,y,w)=>face(n,i).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+const HERO=`<svg viewBox="0 0 480 380" role="img" aria-label="Tiga tokoh di podium juara"><circle cx="240" cy="180" r="178" fill="#ffdd75"/><path d="M50 236h130v130H50z" fill="#00716a"/><path d="M175 176h130v190H175z" fill="#c8371f"/><path d="M300 266h130v100H300z" fill="#3a3db0"/><path d="M160 236h20v130h-20zM285 176h20v190h-20zM410 266h20v100h-20z" fill="#0003"/><g fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800" font-size="58" text-anchor="middle"><text x="110" y="310">2</text><text x="235" y="250">1</text><text x="355" y="336">3</text></g>${inner('sa',3,56,122,120)}${inner('dua',4,168,32,142)}${inner('tig',5,308,158,112)}<path d="M203 38l8-28 18 16 11-24 11 24 18-16 8 28z" fill="#fff"/><path d="M20 366h440" stroke="#1b1f3b" stroke-width="8" stroke-linecap="round"/></svg>`;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const newQ=()=>({text:'',options:['','','',''],correct:0,time:20,note:''});
+const SAMPLE={id:'contoh',title:'Contoh: Kenali tubuh kita',questions:[
+ {text:'Berapa jumlah tulang pada orang dewasa umumnya?',options:['186','206','236','306'],correct:1,time:20,note:'Umumnya 206. Bayi lahir dengan lebih banyak tulang, lalu sebagian menyatu.'},
+ {text:'Jantung manusia memiliki empat ruang.',options:['Benar','Salah'],correct:0,time:10,note:'Dua atrium dan dua ventrikel.'},
+ {text:'Tulang terkecil di tubuh manusia terletak di mana?',options:['Hidung','Jari kelingking kaki','Telinga tengah','Pergelangan tangan'],correct:2,time:20,note:'Namanya stapes, atau tulang sanggurdi.'},
+ {text:'Berapa ruas tulang belakang lumbal pada umumnya?',options:['5','7','12','4'],correct:0,time:20,note:'Umumnya 7 servikal, 12 torakal, dan 5 lumbal.'},
+ {text:'Berapa pasang saraf kranial menurut hitungan klasik?',options:['8','10','12','31'],correct:2,time:20,note:'Ada 12 pasang. Saraf spinal berjumlah 31 pasang.'}]};
+let quizzes=store.get('quizzes')||[SAMPLE],online=false,draft=null,S=null,V=null,due=0,msg='';
+const save=()=>store.set('quizzes',quizzes);
+let tt;const toast=(t,label,fn)=>{const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{e.hidden=true;fn()};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)};
+const top_=(right='')=>`<header class="top"><button class="big" data-do="home">Wawan Quiz</button><div class="row">${right}</div></header>`;
+const err=()=>msg?`<p class="err" role="alert">${esc(msg)}</p>`:'';
+const post=async(u,b)=>{let r;try{r=await fetch('api/'+u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})}catch{throw Error('Koneksi terputus. Coba lagi.')}const j=await r.json().catch(()=>({error:'Server tidak menjawab.'}));if(!r.ok)throw Object.assign(Error(j.error),j);return j};
+
+/* ---------- Layar di luar permainan ---------- */
+function home(){leave();const p=/^#?(\d{6})$/.exec(location.hash)?.[1]||'';
+ app.innerHTML=top_('<button data-do="lib">Kuis saya</button>')+`<main class="wrap home"><form class="join" id="jf"><h1>Siap adu cepat?</h1>
+ ${online?`<label>PIN kuis<input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" value="${p}" required></label><label>Nama Anda<input id="name" maxlength="20" autocomplete="nickname" required></label>${err()}<button>Gabung</button>`
+ :`<p>Ini versi demo. Pesertanya disimulasikan, dan Anda bisa berpindah antara layar host dan layar HP peserta.</p>${err()}<button>Main demo sekarang</button>`}
+ <button type="button" class="alt" data-do="lib">Buat atau buka kuis</button></form><div class="hero">${HERO}</div></main>`;
+ $('#jf').onsubmit=async e=>{e.preventDefault();if(!online)return start(quizzes[0]||SAMPLE);const pin=$('#pin').value.trim(),name=$('#name').value;try{const r=await post('join',{pin,name});msg='';listen({pin,key:r.key,role:'player'})}catch(x){showErr(x.message)}};
+ if(p&&online)$('#name').focus()}
+function showErr(t){let e=$('.err');if(!e){e=document.createElement('p');e.className='err';e.role='alert';($('#jf button')||$('#errs')||app.lastChild).before(e)}e.textContent=t}
+let sheetOpen=false;
+const FMT=()=>`<section class="fmt" id="fmt"><h3>Impor dari Excel atau CSV</h3><div class="scroll"><table><tr><th>Pertanyaan</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Jawaban</th><th>Waktu</th><th>Pembahasan</th></tr><tr><td>Ibu kota Jepang?</td><td>Osaka</td><td>Tokyo</td><td>Kyoto</td><td></td><td></td><td>B</td><td>20</td><td></td></tr></table></div><p>Satu baris untuk satu soal. Kolom C, D, E, Waktu, dan Pembahasan boleh kosong. Isi Jawaban dengan huruf pilihan yang benar.</p><div class="row"><button data-do="pick">Pilih file</button>${online?'<a href="template-soal.xlsx" download style="font-weight:800;color:inherit;padding:10px">Unduh template</a>':''}</div><p id="sheeterr"></p></section>`;
+const report=r=>`<div class="warn" role="status" style="margin:0 0 16px"><b>${r.n} soal berhasil diimpor.${r.errors.length?' Ada '+r.errors.length+' catatan:':' Periksa jawabannya, lalu mulai.'}</b>${r.errors.length?`<ul>${r.errors.slice(0,30).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${r.errors.length>30?`<p>Dan ${r.errors.length-30} catatan lain.</p>`:''}`:''}</div>`;
+function addSheet(r,name){if(!r.questions.length)throw Error('Tidak ada soal yang bisa diimpor. '+(r.errors[0]||''));
+ const isNew=!draft;if(isNew){draft={id:uid(),title:name,questions:[]};quizzes.unshift(draft)}
+ const old=draft.questions.filter(q=>q.text||(q.options.some(Boolean)&&q.options[0]!=='Benar')),room=100-old.length,add=r.questions.slice(0,room);if(add.length<r.questions.length)r.errors.push(r.questions.length-add.length+' soal terakhir tidak masuk karena maksimal 100 soal per kuis.');
+ draft.questions=old.concat(add);if(!draft.title)draft.title=name;sheetOpen=false;save();editor({n:add.length,errors:r.errors});scrollTo(0,0)}
+app.addEventListener('change',async e=>{if(e.target.id!=='file')return;const f=e.target.files[0];e.target.value='';if(!f)return;const d=draft;try{const r=await WQSheet.readFile(f);if(draft===d)addSheet(r,f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,100))}catch(x){const p=$('#sheeterr');if(p){p.className='err';p.textContent=x.message}}});
+function lib(){leave();app.innerHTML=top_()+`<main class="lib"><div class="wrap"><div class="row sp"><h1>Kuis saya</h1><div class="row"><button data-do="new">Kuis baru</button><button class="alt" style="background:var(--soft)" data-do="sheet">Impor spreadsheet</button></div></div><input type="file" id="file" hidden accept=".xlsx,.csv,.tsv,.txt"><p style="margin:8px 0 20px">Tersimpan di browser perangkat ini. Pakai Salin teks untuk cadangan atau memindahkannya.</p>${sheetOpen?FMT():''}<p id="errs"></p>
+ ${quizzes.map(q=>`<section class="item"><div><h3>${esc(q.title||'Kuis tanpa judul')}</h3><p>${q.questions.length} soal</p></div><div class="row"><button data-do="play" data-id="${esc(q.id)}">Mulai</button><button class="alt txt" data-do="edit" data-id="${esc(q.id)}">Ubah</button><button class="txt alt" data-do="dup" data-id="${esc(q.id)}">Gandakan</button><button class="txt alt" data-do="copy" data-id="${esc(q.id)}">Salin teks</button><button class="txt alt" data-do="del" data-id="${esc(q.id)}">Hapus</button></div></section>`).join('')||'<p class="note">Belum ada kuis. Tekan Kuis baru untuk membuat yang pertama.</p>'}</div></main>`}
+function editor(rep){app.innerHTML=top_('<button data-do="lib">Selesai</button>')+`<main class="wrap">${rep?report(rep):''}<input type="file" id="file" hidden accept=".xlsx,.csv,.tsv,.txt"><label>Judul kuis<input id="title" maxlength="100" value="${esc(draft.title)}" placeholder="Misalnya: Kuis P3K"></label>
+ ${draft.questions.map((q,i)=>`<section class="card" data-i="${i}"><div class="row sp"><h3>Soal ${i+1}</h3><div class="row" style="gap:0"><button class="txt" data-do="up" ${i?'':'disabled'}>Naik</button><button class="txt" data-do="down" ${i<draft.questions.length-1?'':'disabled'}>Turun</button><button class="txt" data-do="rmq">Hapus</button></div></div>
+ <label>Pertanyaan<textarea id="q${i}" rows="2" maxlength="600" data-f="text">${esc(q.text)}</textarea></label>
+ <fieldset style="border:0;padding:0;margin:0;display:grid;gap:9px"><legend style="font-weight:800;margin-bottom:6px">Pilihan, tandai yang benar</legend>${q.options.map((o,k)=>`<div class="opt"><input type="radio" id="r${i}-${k}" name="r${i}" data-f="correct" data-k="${k}" ${q.correct===k?'checked':''} aria-label="${L[k]} jawaban benar"><span class="key k${k}">${L[k]}</span><input id="o${i}-${k}" maxlength="200" data-f="opt" data-k="${k}" value="${esc(o)}" aria-label="Pilihan ${L[k]}" placeholder="${k>1?'Boleh dikosongkan':''}"></div>`).join('')}${q.options.length<5?`<button class="txt" data-do="addo" style="justify-self:start;color:var(--ink)">Tambah pilihan ${L[q.options.length]}</button>`:''}</fieldset>
+ <div class="row"><label style="flex:1 1 130px">Waktu<select id="t${i}" data-f="time">${[...new Set([5,10,20,30,45,60,90,120,180,300,q.time])].sort((a,b)=>a-b).map(t=>`<option value="${t}" ${t==q.time?'selected':''}>${t} detik</option>`).join('')}</select></label><label style="flex:3 1 240px">Pembahasan (opsional)<input id="n${i}" data-f="note" maxlength="1000" value="${esc(q.note)}"></label></div></section>`).join('')}
+ <div class="row" style="margin-top:16px"><button data-do="addq">Tambah soal</button><button class="alt" data-do="addtf">Tambah benar/salah</button><button class="alt" data-do="sheet">Impor spreadsheet</button><button class="alt" data-do="paste">Tempel banyak soal</button></div>
+ ${sheetOpen?`<div style="margin-top:16px">${FMT()}</div>`:''}<section class="card" id="pb" hidden><label>Tempel soal di sini<textarea id="bulk" rows="9" placeholder="Ibu kota Jepang?&#10;A. Osaka&#10;*B. Tokyo&#10;C. Kyoto&#10;Waktu: 20&#10;Pembahasan: Tokyo&#10;&#10;Soal berikutnya..."></textarea></label><p>Pisahkan tiap soal dengan baris kosong. Beri tanda * di depan jawaban yang benar. Sel dari Excel juga bisa ditempel, lengkap dengan baris judul kolomnya.</p><button data-do="bulk">Masukkan soal</button></section>
+ <p id="errs" style="margin-top:16px"></p><button data-do="playdraft">Mulai kuis ini</button></main>`}
+const toText=q=>'# '+q.title+'\n\n'+q.questions.map(x=>[x.text,...x.options.map((o,k)=>o&&(k===x.correct?'*':'')+L[k]+'. '+o).filter(Boolean),'Waktu: '+x.time,x.note&&'Pembahasan: '+x.note].filter(Boolean).join('\n')).join('\n\n');
+function parse(t){const out={title:'',questions:[],bad:0};for(const bl of t.replace(/\r/g,'').split(/\n\s*\n/)){const q={text:'',options:[],correct:-1,time:20,note:''};for(let l of bl.split('\n')){l=l.trim();let m;if(!l)continue;if(m=/^#\s*(.+)/.exec(l))out.title=m[1];else if(m=/^(\*?)\s*[A-Ea-e][.)]\s*(\*?)\s*(.+)/.exec(l)){if(q.options.length<5){if(m[1]||m[2])q.correct=q.options.length;q.options.push(m[3])}}else if(m=/^waktu:\s*(\d+)/i.exec(l))q.time=Math.min(300,Math.max(5,+m[1]));else if(m=/^pembahasan:\s*(.+)/i.exec(l))q.note=m[1];else q.text+=(q.text?' ':'')+l.replace(/^\d+[.)]\s+/,'')}
+ if(!q.text&&!q.options.length)continue;if(!q.text||q.options.length<2||q.correct<0){out.bad++;continue}while(q.options.length<4&&!/^benar$/i.test(q.options[0]))q.options.push('');out.questions.push(q)}return out}
+app.addEventListener('input',e=>{const f=e.target.dataset.f;if(e.target.id==='title'){draft.title=e.target.value;return save()}if(!f)return;const q=draft.questions[e.target.closest('[data-i]').dataset.i],k=+e.target.dataset.k,v=e.target.value;if(f==='opt')q.options[k]=v;else if(f==='correct')q.correct=k;else q[f]=f==='time'?+v:v;save()});
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{toast('Browser menolak menyalin.')}};
+
+/* ---------- Permainan ---------- */
+function leave(){if(!S)return;S.es?.close();S.stop?.();S=V=null;store.set('session',null)}
+async function start(quiz,code){try{WQ.cleanQuiz(quiz)}catch(e){return showErr(e.message)}
+ if(online){try{const r=await post('create',{quiz,code:code??store.get('code')});if(code)store.set('code',code);return listen({...r,role:'host'})}catch(e){if(!e.needCode)return showErr(e.message);showErr(e.message);if(!$('#code')){const f=document.createElement('form');f.className='row';f.innerHTML='<label>Kode host<input id="code" type="password" autocomplete="off"></label><button>Lanjut</button>';f.onsubmit=x=>{x.preventDefault();start(quiz,$('#code').value)};$('.err').after(f)}return}}
+ $('#toast').hidden=true;leave();const g=WQ.createGame(quiz,()=>setTimeout(sync)),bots=['Sari','Bagus','Dewi','Rangga','Tiara','Yusuf'],ts=[],ids=[];let asked=-1;const me=g.join('Anda');
+ const later=(f,ms)=>ts.push(setTimeout(f,ms));
+ function sync(){if(!S||S.g!==g)return;const v=g.view();if(v.phase==='question'&&asked!==v.qi){asked=v.qi;const good=quiz.questions[v.qi].correct;for(const id of ids){const c=Math.random()<.6?good:Math.floor(Math.random()*v.q.options.length);later(()=>g.answer(id,Math.min(c,v.q.options.length-1),v.qi),1200+Math.random()*v.q.time*650)}}take(g.view(S.role==='host'?'':me))}
+ S={g,role:'host',pin:'000000',demo:true,sync,act:b=>{try{S.role==='host'?g.host(b.type,b.id):g.answer(me,b.choice,b.question)}catch(e){toast(e.message)}},stop(){ts.forEach(clearTimeout);g.stop()}};
+ bots.forEach((b,i)=>later(()=>{if(g.view().phase==='lobby')ids.push(g.join(b))},500+i*600));sync()}
+function listen(s){$('#toast').hidden=true;leave();S=s;store.set('session',{pin:s.pin,key:s.key,role:s.role});if(location.hash)history.replaceState(null,'',location.pathname);
+ S.act=b=>post('act',{pin:s.pin,key:s.key,...b}).catch(e=>toast(e.message));
+ const es=S.es=new EventSource('api/events?pin='+s.pin+'&key='+encodeURIComponent(s.key));
+ es.onmessage=e=>take(JSON.parse(e.data));es.onerror=()=>{if(S!==s)return;if(es.readyState!==2)return toast('Menyambung ulang…');
+  // koneksi ditutup: tanya server dulu, baru nyatakan sesi berakhir
+  setTimeout(async()=>{let r;try{r=await fetch('api/act',{method:'POST',body:JSON.stringify({pin:s.pin,key:s.key})})}catch{}if(S!==s)return;if(r&&(r.status===400||r.status===403)){msg='Sesi kuis sudah berakhir.';home();msg=''}else listen(s)},1500)}}
+function take(v){if(V&&v.phase==='question'&&V.phase==='question'&&V.qi===v.qi&&V.role===S.role&&S.role==='host'){V={...v,role:S.role};due=Date.now()+v.left;$('#ans').textContent=v.answered+' dari '+v.count+' sudah menjawab';return}
+ V={...v,role:S.role};due=Date.now()+v.left;(S.role==='host'?hostView:playerView)();tick()}
+function tick(){if(!V||!due)return;const l=Math.max(0,due-Date.now()),t=$('#t'),b=$('#bar');if(t)t.textContent=Math.ceil(l/1000);if(b&&V.q)b.style.width=l/V.q.time/10+'%'}
+setInterval(tick,100);
+setInterval(()=>{if(online&&S)fetch('api/ping').catch(()=>{})},300000); // jaga server gratis tetap bangun selama kuis
+const shell=(right,body,foot='')=>{app.innerHTML=top_(right)+(S.demo?`<div class="demo"><span>Demo:</span><button data-do="see" data-r="host" aria-pressed="${S.role==='host'}">Layar host</button><button data-do="see" data-r="player" aria-pressed="${S.role==='player'}">HP peserta</button></div>`:'')+`<main class="wrap grow">${body}</main>${foot}`};
+const tiles=(v,o={})=>`<div class="tiles">${v.q.options.map((x,i)=>{const cls='tile k'+i+(o.reveal&&i!==v.q.correct?' off':'')+(o.pick===i?' pick':''),end=o.reveal&&i===v.q.correct?'<em>Benar</em>':'',cnt=v.tally?`<em>${v.tally[i]}</em>`:'';return o.play?`<button class="${cls}" data-do="ans" data-k="${i}"><b>${L[i]}</b><span>${esc(x)}</span></button>`:`<div class="${cls}"><b>${L[i]}</b><span>${esc(x)}</span>${end}${cnt}</div>`}).join('')}</div>`;
+const note=v=>v.q.note?`<p class="note"><b>Pembahasan.</b> ${esc(v.q.note)}</p>`:'';
+const bar='<div class="row"><b class="big" id="t" style="font-size:34px;width:52px"></b><div class="time" style="flex:1"><i id="bar"></i></div></div>';
+function hostView(){const v=V,no=`Soal ${v.qi+1} dari ${v.total}`,next=t=>`<button data-do="next">${t}</button>`;
+ if(v.phase==='lobby'){const url=location.origin+location.pathname;shell('',`<div class="mid grow" style="flex:none"><h2>${esc(v.title)}</h2>${S.demo?'<p>Pada versi online, PIN dan kode QR muncul di sini.</p>':`<div class="row" style="justify-content:center;gap:24px"><div><p>Buka <b>${esc(url.replace(/^https?:\/\/|\/$/g,''))}</b>, lalu masukkan PIN</p><div class="pin">${esc(S.pin)}</div></div><div id="qr"></div></div>`}<div class="row" style="justify-content:center"><button data-do="next" ${v.count?'':'disabled'}>Mulai kuis</button><b>${v.count} peserta</b></div></div><div class="crowd">${v.players.map(p=>`<button data-do="kick" data-id="${p.id}" aria-label="Keluarkan ${esc(p.name)}">${face(p.name)}${esc(p.name)}</button>`).join('')||'<p>Menunggu peserta bergabung…</p>'}</div>${v.count?'<p class="mid" style="text-align:center;font-size:15px">Ketuk peserta untuk mengeluarkannya.</p>':''}`);
+  if(!S.demo&&self.qrcode){const q=qrcode(0,'M');q.addData(url+'#'+S.pin);q.make();$('#qr').innerHTML=q.createSvgTag(4,0)}}
+ else if(v.phase==='ready')shell(no,`<div class="ask${v.q.text.length>160?' long':''}">${esc(v.q.text)}</div><div class="mid"><p>Pilihan muncul dalam</p><b class="big2" id="t"></b></div>`);
+ else if(v.phase==='question')shell(no,`${bar}<div class="ask${v.q.text.length>160?' long':''}">${esc(v.q.text)}</div>${tiles(v)}<div class="row sp"><b id="ans">${v.answered} dari ${v.count} sudah menjawab</b><button class="alt" data-do="next">Tutup waktu</button></div>`);
+ else if(v.phase==='reveal')shell(no,`<div class="ask${v.q.text.length>160?' long':''}">${esc(v.q.text)}</div>${tiles(v,{reveal:1})}${note(v)}<div class="row sp"><b>${v.tally[v.q.correct]} dari ${v.count} benar</b>${next(v.qi+1<v.total?'Lihat peringkat':'Lihat juara')}</div>`);
+ else if(v.phase==='board')shell(no,`<h1>Lima teratas</h1><div class="bars">${v.top.map(p=>`<div class="bar">${face(p.name)}<span>${esc(p.name)}<small>${p.gain?'+'+num(p.gain):'Belum dapat poin di soal ini'}</small></span><span>${num(p.score)}</span></div>`).join('')}</div><div class="row">${next('Soal berikutnya')}<button class="txt" data-do="end">Akhiri kuis</button></div>`);
+ else if(v.phase==='end'){const r=v.results;shell('',`<h1 style="text-align:center">Selamat untuk para juara!</h1><div class="pod">${[1,0,2].filter(i=>r[i]).map(i=>`<div>${face(r[i].name)}${esc(r[i].name)}<br>${num(r[i].score)}<i style="height:${[170,120,84][i]}px;background:var(--${'abc'[i]})">${i+1}</i></div>`).join('')}</div>
+  <table class="res"><thead><tr><th>No.</th><th>Nama</th><th>Benar</th><th>Skor</th></tr></thead><tbody>${r.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${p.right}</td><td>${num(p.score)}</td></tr>`).join('')}</tbody></table>
+  ${v.stats.length?`<h2>Soal per soal</h2><div class="bars">${v.stats.map(s=>`<div style="background:#fff;border-radius:14px;padding:12px 14px"><p>${esc(s.text)}</p><div class="row"><div class="time" style="flex:1;background:var(--soft)"><i style="width:${s.right/s.n*100}%;background:var(--b)"></i></div><b>${s.right} dari ${s.n} benar</b></div></div>`).join('')}</div>`:''}<div class="row"><button data-do="csv">Salin hasil untuk Excel</button><button class="alt" data-do="lib">Kembali ke kuis saya</button></div>`)}}
+function playerView(){const v=V,m=v.me;if(v.phase==='gone'){msg='Anda dikeluarkan dari ruang kuis.';home();msg='';return}
+ const who=`<b>${esc(m.name)}</b><span>${num(m.score)}</span>`,av=`<div style="width:130px">${face(m.name)}</div>`;
+ if(v.phase==='lobby')shell(who,`<div class="grow mid">${av}<h1>${esc(m.name)}, Anda sudah masuk</h1><p>Tunggu host memulai ${esc(v.title)}.</p></div>`);
+ else if(v.phase==='ready')shell(who,`<div class="ask${v.q.text.length>160?' long':''}">${esc(v.q.text)}</div><div class="mid"><p>Bersiap…</p><b class="big2" id="t"></b></div>`);
+ else if(v.phase==='question')shell(who,m.choice==null?`${bar}<h2 ${v.q.text.length>160?'style="font-size:18px;line-height:1.35"':''}>${esc(v.q.text)}</h2>${tiles(v,{play:1})}`:`<div class="grow mid">${av}<h1>Jawaban ${L[m.choice]} terkirim</h1><p>Menunggu peserta lain.</p></div>`);
+ else if(v.phase==='reveal')shell(who,`<div class="mid grow" style="flex:none;gap:8px"><h1>${m.choice==null?'Waktu habis':m.gain?'Benar!':'Belum tepat'}</h1><p class="big" style="font-size:30px">+${num(m.gain)} poin</p><p>Peringkat ${m.rank} dari ${v.count}</p></div>${tiles(v,{reveal:1,pick:m.choice})}${note(v)}`);
+ else if(v.phase==='board')shell(who,`<div class="grow mid">${av}<p>Peringkat Anda</p><b class="big2">${m.rank}</b><p>dari ${v.count} peserta, ${num(m.score)} poin</p></div>`);
+ else shell('',`<div class="grow mid">${av}<h1>${m.rank<=3?'Anda juara '+m.rank+'!':'Peringkat '+m.rank}</h1><p>${num(m.score)} poin, ${m.right} jawaban benar.</p><button data-do="home">Selesai</button></div>`)}
+
+/* ---------- Tombol ---------- */
+const byId=id=>quizzes.find(q=>q.id===id);
+const DO={home(){if(S&&V&&!['end','lobby'].includes(V.phase)&&!S.sure){S.sure=1;return toast('Keluar dari kuis yang sedang berjalan?','Ya, keluar',home)}home()},lib(){if(draft){const e=x=>!x.text&&x.options.every(o=>!o);if(!draft.title&&draft.questions.every(e))quizzes=quizzes.filter(q=>q!==draft);draft=null;sheetOpen=false;save()}lib()},
+ new(){sheetOpen=false;draft={id:uid(),title:'',questions:[newQ()]};quizzes.unshift(draft);save();editor();$('#title').focus()},
+ edit(b){sheetOpen=false;draft=byId(b.dataset.id);editor()},play(b){start(byId(b.dataset.id))},playdraft(){start(draft)},
+ dup(b){const q=structuredClone(byId(b.dataset.id));q.id=uid();q.title+=' (salinan)';quizzes.unshift(q);save();lib()},
+ copy(b){copy(toText(byId(b.dataset.id)),'Teks kuis disalin.')},
+ del(b){const i=quizzes.indexOf(byId(b.dataset.id)),[q]=quizzes.splice(i,1);save();lib();toast('Kuis dihapus.','Batalkan',()=>{quizzes.splice(i,0,q);save();lib()})},
+ addq(){draft.questions.push(newQ());save();editor();$('#q'+(draft.questions.length-1)).focus()},addtf(){draft.questions.push({...newQ(),options:['Benar','Salah'],time:10});save();editor();$('#q'+(draft.questions.length-1)).focus()},
+ paste(){$('#pb').hidden=!$('#pb').hidden;$('#bulk').focus()},
+ addo(b){draft.questions[b.closest('[data-i]').dataset.i].options.push('');save();editor()},
+ sheet(){sheetOpen=!sheetOpen;draft?editor():lib();if(sheetOpen)$('#fmt').scrollIntoView({block:'nearest'})},pick(){$('#file').click()},
+ bulk(){if($('#bulk').value.includes('\t')){try{return addSheet(WQSheet.readText($('#bulk').value),'')}catch(x){return toast(x.message)}}const p=parse($('#bulk').value);if(!p.questions.length)return toast('Belum ada soal yang terbaca. Periksa tanda * pada jawaban benar.');draft.questions=draft.questions.filter(q=>q.text||q.options.some(Boolean)).concat(p.questions).slice(0,100);if(!draft.title)draft.title=p.title;save();editor();toast(p.questions.length+' soal masuk'+(p.bad?', '+p.bad+' dilewati karena belum lengkap.':'.'))},
+ rmq(b){const i=+b.closest('[data-i]').dataset.i,d=draft,[q]=d.questions.splice(i,1);save();editor();toast('Soal dihapus.','Batalkan',()=>{d.questions.splice(i,0,q);save();if(draft===d)editor()})},
+ up(b){swap(b,-1)},down(b){swap(b,1)},
+ see(b){S.role=b.dataset.r;V=null;S.sync()},next(b){b.disabled=true;S.act({type:'next'})},end(){S.act({type:'end'})},kick(b){S.act({type:'kick',id:b.dataset.id})},
+ ans(b){document.querySelectorAll('.tile').forEach(t=>t.disabled=true);b.classList.add('pick');S.act({choice:+b.dataset.k,question:V.qi})},
+ csv(){copy('No\tNama\tBenar\tSkor\n'+V.results.map((p,i)=>[i+1,/^[=+\-@]/.test(p.name)?"'"+p.name:p.name,p.right,p.score].join('\t')).join('\n'),'Hasil disalin. Tempel di Excel atau Google Sheets.')}};
+const swap=(b,d)=>{const i=+b.closest('[data-i]').dataset.i,q=draft.questions;[q[i],q[i+d]]=[q[i+d],q[i]];save();editor()};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)DO[b.dataset.do](b)});
+(async()=>{try{const r=await fetch('api/ping');online=(await r.json()).app==='wawan-quiz'}catch{}
+ const s=store.get('session'),h=/^#\d{6}$/.exec(location.hash)?.[0].slice(1);if(online&&s&&(!h||h===s.pin))listen(s);else home()})();
+}</script></body></html>
